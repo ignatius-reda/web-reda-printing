@@ -15,7 +15,6 @@ const logoUrl = siteUrl && new URL(logoPath, siteUrl).href;
 export const metadata: Metadata = {
   title: seo.title,
   description: seo.description,
-  icons: { icon: { url: logoPath, type: "image/png", sizes: "1254x1254" } },
   ...(siteUrl && { metadataBase: siteUrl, alternates: { canonical: siteUrl } }),
   openGraph: {
     title: seo.title,

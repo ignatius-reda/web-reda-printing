@@ -16,9 +16,12 @@ export function Navbar() {
             <a key={href} href={href} className="nav-link">{label}</a>
           ))}
         </nav>
-        <a href="#quote-builder" className={buttonVariants({ className: "justify-self-end" })}>
+        <a
+          href="#quote-builder"
+          className={buttonVariants({ className: "shrink-0 justify-self-end whitespace-nowrap max-[360px]:px-2.5 max-[360px]:text-xs" })}
+        >
           <WhatsappLogoIcon data-icon="inline-start" aria-hidden="true" />
-          Minta Hitungan WA
+          <span><span className="max-[360px]:hidden">Minta </span>Hitungan WA</span>
         </a>
         <MobileMenu />
       </div>

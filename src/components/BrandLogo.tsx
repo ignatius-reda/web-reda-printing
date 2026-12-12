@@ -12,7 +12,7 @@ export function BrandLogo({ placement }: { placement: "header" | "footer" }) {
           alt="Emblem Reda Printing, Melayani sepenuh hati"
           width={inHeader ? 56 : 88}
           height={inHeader ? 56 : 88}
-          loading={inHeader ? "eager" : "lazy"}
+          loading="eager"
           className={cn("object-contain", inHeader ? "size-12 lg:size-14" : "size-22")}
         />
       </span>

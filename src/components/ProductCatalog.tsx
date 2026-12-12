@@ -1,43 +1,27 @@
 "use client";
 
-import { useState } from "react";
 import { Tabs } from "@base-ui/react/tabs";
-import { motion } from "framer-motion";
-import { usePrefersReducedMotion } from "@number-flow/react";
 import { productCategories, products } from "@/data/products";
 import { PrefillLink } from "./quote/QuoteSelection";
 
 const filters = { all: "Semua", ...productCategories };
 
 export function ProductCatalog() {
-  const [active, setActive] = useState<Tabs.Tab.Value>("all");
-  const reduced = usePrefersReducedMotion();
-  const [keyboard, setKeyboard] = useState(false);
-
   return (
-    <Tabs.Root value={active} onValueChange={setActive} className="mt-7">
+    <Tabs.Root defaultValue="all" className="mt-7">
       <Tabs.List
         aria-label="Kategori produk"
         activateOnFocus
-        onKeyDownCapture={() => setKeyboard(true)}
-        onPointerDownCapture={() => setKeyboard(false)}
         className="flex flex-wrap gap-1 border-b sm:gap-3"
       >
         {Object.entries(filters).map(([value, label]) => (
           <Tabs.Tab
             key={value}
             value={value}
-            className="relative min-h-11 px-2 py-3 text-left text-ui font-semibold text-ink-secondary hover:bg-paper-warm data-active:text-brand-primary sm:px-4"
+            className="relative min-h-11 px-2 py-3 text-left text-ui font-semibold text-ink-secondary hover:bg-paper-warm data-active:text-brand-primary sm:px-4
+              after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-brand-primary after:opacity-0 after:transition-opacity after:duration-150 data-active:after:opacity-100"
           >
             {label}
-            {value === active && (
-              <motion.span
-                aria-hidden="true"
-                layoutId={reduced || keyboard ? undefined : "product-filter"}
-                transition={{ type: "spring", bounce: 0, duration: 0.22 }}
-                className="absolute inset-x-0 bottom-0 h-0.5 bg-brand-primary"
-              />
-            )}
           </Tabs.Tab>
         ))}
       </Tabs.List>

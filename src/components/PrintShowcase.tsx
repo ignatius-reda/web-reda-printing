@@ -8,7 +8,6 @@ import { machines } from "@/data/machines";
 import { PrintAssetPlaceholder } from "./PrintAssetPlaceholder";
 import { ProductCatalog } from "./ProductCatalog";
 import { PrefillLink } from "./quote/QuoteSelection";
-import { SpecNumber } from "./SpecNumber";
 
 const finishingIcons = [ScissorsIcon, BooksIcon, BookOpenIcon, TicketIcon];
 
@@ -21,8 +20,7 @@ export function PrintShowcase() {
           {machines.map(({ label, slot, description, colors, cta, examples }) => (
             <article key={slot} className="relative flex min-w-0 flex-col items-start gap-4 md:not-first:before:absolute md:not-first:before:inset-y-0 md:not-first:before:-left-5 md:not-first:before:border-l">
               <h3 className="spec rounded-xs bg-secondary px-2 py-1 text-secondary-foreground">
-                <span className="sr-only">{label}</span>
-                <span aria-hidden="true"><SpecNumber value={colors} /> Warna{colors === 4 && " (CMYK)"}</span>
+                {label}
               </h3>
               <PrintAssetPlaceholder slot={slot} />
               <p className="text-ink-secondary">{description}</p>

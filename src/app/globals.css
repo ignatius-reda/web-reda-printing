@@ -153,7 +153,7 @@
     z-index: -1;
     pointer-events: none;
     opacity: 0.03;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+    background-image: url("/images/paper-grain.png");
   }
 
   .proof-frame {
@@ -173,9 +173,8 @@
 }
 
 @keyframes press-reveal {
-  /* Keep the two reveal surfaces on their own layer only while the mask moves. */
-  from { clip-path: inset(0 0 100% 0); transform: translateZ(0); }
-  to { clip-path: inset(0); transform: translateZ(0); }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

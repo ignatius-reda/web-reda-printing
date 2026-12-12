@@ -12,20 +12,15 @@ export function StickyMobileConversionBar() {
     const builder = document.getElementById("quote-builder");
     if (!hero || !builder) return;
 
-    let pastHero = false;
-    let builderVisible = false;
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.target === hero) {
-          pastHero = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
-        } else {
-          builderVisible = entry.isIntersecting;
-        }
-      }
-      setVisible(pastHero && !builderVisible);
+    const observer = new IntersectionObserver(() => {
+      const pastHero = hero.getBoundingClientRect().bottom < 0;
+      const beforeBuilder = builder.getBoundingClientRect().top > document.documentElement.clientHeight;
+      setVisible(pastHero && beforeBuilder);
     });
     observer.observe(hero);
     observer.observe(builder);
+    // Anchor jumps can skip the builder without changing its intersection state.
+    document.querySelectorAll("#faq, #footer").forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
 
